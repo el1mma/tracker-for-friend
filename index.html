@@ -6,21 +6,16 @@
 <meta name="theme-color" content="#3b82f6">
 <link rel="manifest" href="manifest.json">
 <title>Мои цели</title>
- <!-- ✅ Мета-теги для красивого превью в соцсетях -->
 <meta name="description" content="Геймифицированный трекер целей с наградами, стриками и мотивацией. Установи как приложение!">
-
-<!-- Open Graph (для Telegram, WhatsApp, VK) -->
 <meta property="og:title" content="🎯 Мои цели — трекер с наградами">
 <meta property="og:description" content="Трекер целей с наградами, стриками и мотивацией. Установи как приложение!">
-<meta property="og:image" content="https://i.ibb.co/F4xVj1Gc/preview.png"> <!-- ⚠️ ЗАМЕНИ НА СВОЮ ПРЯМУЮ ССЫЛКУ -->
+<meta property="og:image" content="https://i.ibb.co/F4xVj1Gc/preview.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://el1mma.github.io/tracker-for-friend/"> <!-- ⚠️ ЗАМЕНИ НА СВОЮ ССЫЛКУ -->
-
-<!-- Twitter Card (специально для Твиттера/X) -->
+<meta property="og:url" content="https://el1mma.github.io/tracker-for-friend/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="🎯 Мои цели — трекер с наградами">
 <meta name="twitter:description" content="Трекер целей с наградами, стриками и мотивацией. Установи как приложение!">
-<meta name="twitter:image" content="https://i.ibb.co/F4xVj1Gc/preview.png"> <!-- ⚠️ ТА ЖЕ ССЫЛКА ЧТО И ВЫШЕ -->
+<meta name="twitter:image" content="https://i.ibb.co/F4xVj1Gc/preview.png">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
   :root {
@@ -40,104 +35,52 @@
     --wallpaper: url('https://i.ibb.co/rRTDvqHk/istockphoto-2095341852-612x612.jpg');
     --veil: rgba(248, 250, 252, 0.62);
   }
-
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
-
   html { min-height: 100%; }
   html::before {
-    content: '';
-    position: fixed; inset: 0; z-index: -1;
+    content: ''; position: fixed; inset: 0; z-index: -1;
     background-color: var(--bg-primary);
     background-image: linear-gradient(var(--veil), var(--veil)), var(--wallpaper);
     background-size: auto, 240px 240px;
     background-repeat: no-repeat, repeat;
     background-position: center, top left;
   }
-
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-    background: transparent;
-    color: var(--text-primary);
-    font-size: 16px;
-    min-height: 100vh;
+    max-width: 520px; margin: 0 auto; padding: 20px 16px 40px;
+    background: transparent; color: var(--text-primary); font-size: 16px; min-height: 100vh;
   }
-
   h1 {
-    font-size: 1.8em;
-    margin: 10px 0 24px;
-    text-align: center;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    font-size: 1.8em; margin: 10px 0 24px; text-align: center; font-weight: 800;
+    letter-spacing: -0.5px; display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  
   .title-emoji { font-size: 1em; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
   .title-text {
     background: linear-gradient(135deg, #0f172a 0%, #3b82f6 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
-
   h2 {
     font-size: 1.1em; margin: 28px 0 12px; color: var(--text-secondary); font-weight: 600;
-    display: flex; align-items: center; gap: 8px;
-    text-shadow: 0 1px 6px rgba(255,255,255,0.9);
+    display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 6px rgba(255,255,255,0.9);
   }
-
-    .stats-bar {
-    display: flex;
-    justify-content: space-around;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 12px 8px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  .stats-bar {
+    display: flex; justify-content: space-around; background: var(--bg-card);
+    border: 1px solid var(--border-color); border-radius: 16px; padding: 12px 8px;
+    margin-bottom: 24px; box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06);
   }
-  
-  .stat-item {
-    text-align: center;
-    flex: 1;
-    position: relative;
-  }
-  
+  .stat-item { text-align: center; flex: 1; position: relative; }
   .stat-item:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: 20%;
-    height: 60%;
-    width: 1px;
-    background: var(--border-color);
+    content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--border-color);
   }
-  
   .stat-value {
-    font-size: 1.4em;
-    font-weight: 800;
-    color: var(--text-primary);
-    line-height: 1.2;
+    font-size: 1.4em; font-weight: 800; color: var(--text-primary); line-height: 1.2;
     background: linear-gradient(135deg, var(--accent), var(--success));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
-  
   .stat-label {
-    font-size: 0.7em;
-    color: var(--text-secondary);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-top: 2px;
+    font-size: 0.7em; color: var(--text-secondary); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px;
   }
-
   .toggle-header {
     cursor: pointer; user-select: none; display: flex; justify-content: space-between;
     align-items: center; padding: 0 4px; transition: opacity 0.2s;
@@ -145,67 +88,51 @@
   .toggle-header:active { opacity: 0.6; }
   .toggle-header .arrow { transition: transform 0.3s ease; font-size: 0.8em; color: var(--text-secondary); }
   .toggle-header .arrow.rotated { transform: rotate(180deg); }
-
   .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 20px;
-    margin: 16px 0;
-    position: relative;
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px;
+    padding: 20px; margin: 16px 0; position: relative;
     box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
     animation: fadeIn 0.4s ease-out;
-    /* overflow: hidden; УДАЛЕНО, чтобы не резало меню */
   }
-  
   .card::before {
     content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-    background: linear-gradient(180deg, var(--accent), var(--success));
-    border-radius: 20px 0 0 20px;
+    background: linear-gradient(180deg, var(--accent), var(--success)); border-radius: 20px 0 0 20px;
   }
   .card.done::before { background: linear-gradient(180deg, var(--gold), #fbbf24); }
-
   .goal-card { transition: all 0.3s ease; }
   .goal-preview { cursor: pointer; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
   .goal-preview-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  
   .goal-preview-title {
     font-weight: 700; font-size: 1em; flex: 1; display: flex; align-items: center;
     gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  
   .goal-icon { font-size: 0.95em; flex-shrink: 0; opacity: 0.7; filter: grayscale(30%); }
   .goal-preview-progress { font-size: 0.85em; color: var(--text-secondary); font-weight: 600; }
-  
   .goal-preview-bar { height: 6px; background: var(--bg-input); border-radius: 99px; overflow: hidden; }
   .goal-preview-fill {
     height: 100%; background: linear-gradient(90deg, var(--accent), var(--success));
     transition: width 0.6s cubic-bezier(0.4,0,0.2,1); border-radius: 99px;
   }
-  
   .goal-details { display: none; padding: 0 20px 20px; animation: fadeIn 0.3s ease-out; }
   .goal-card.expanded .goal-details { display: block; }
   .goal-card.expanded .goal-preview { border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
   .expand-icon { transition: transform 0.3s ease; font-size: 0.9em; color: var(--text-secondary); }
   .goal-card.expanded .expand-icon { transform: rotate(180deg); }
-  
   .streak-badge {
     display: inline-flex; align-items: center; gap: 4px;
     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
     color: #92400e; padding: 4px 10px; border-radius: 99px; font-size: 0.75em; font-weight: 700;
     margin-left: 8px; box-shadow: 0 2px 6px rgba(251, 191, 36, 0.3); border: 1px solid rgba(251, 191, 36, 0.3);
   }
-     
   .menu-btn {
     background: none; border: none; font-size: 1.5em; color: var(--text-secondary);
     cursor: pointer; padding: 0 8px; margin: -8px -8px 0 0; line-height: 1; border-radius: 50%;
   }
   .menu-btn:active { background: var(--bg-input); }
-
   .dropdown-menu {
     position: absolute; top: 50px; right: 16px; background: white;
     border: 1px solid var(--border-color); border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 200; /* Повышен z-index */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 200;
     display: none; overflow: hidden; min-width: 150px;
   }
   .dropdown-menu.show { display: block; animation: fadeIn 0.15s ease-out; }
@@ -217,9 +144,7 @@
   .dropdown-menu button:last-child { border-bottom: none; }
   .dropdown-menu button:active { background: var(--bg-input); }
   .dropdown-menu button.danger { color: var(--danger); }
-
   .progress-text { font-size: 0.9em; color: var(--text-secondary); text-align: right; font-weight: 500; margin-bottom: 16px; }
-
   .motivation-box {
     background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
     border: 1px solid #bfdbfe; border-radius: 14px; padding: 12px 14px; margin-bottom: 16px;
@@ -229,16 +154,13 @@
   .motivation-box .m-text { font-size: 0.88em; color: var(--text-primary); font-weight: 600; line-height: 1.35; }
   .motivation-box .m-text .highlight { color: var(--accent); font-weight: 700; }
   .motivation-box.done { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: var(--gold); }
-
   label { font-size: 0.85em; color: var(--text-secondary); display: block; margin-top: 16px; margin-bottom: 6px; font-weight: 600; }
-
   input, select {
     width: 100%; font-size: 16px; padding: 14px; border-radius: 12px;
     border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-primary);
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: white; }
-
   .btn-primary {
     font-size: 16px; padding: 14px; border-radius: 14px; border: none; cursor: pointer;
     margin-top: 12px; width: 100%; font-weight: 600;
@@ -248,63 +170,29 @@
   .btn-primary:active { transform: scale(0.97); }
   .btn-primary:disabled { background: #cbd5e1; box-shadow: none; color: #94a3b8; cursor: not-allowed; transform: none; }
   .btn-small { padding: 10px 16px; font-size: 0.9em; width: auto; margin-top: 0; border-radius: 10px; }
-
   .btn-ghost {
     font-size: 15px; padding: 13px 16px; border-radius: 14px; cursor: pointer;
     background: var(--bg-card); color: var(--text-primary);
     border: 1px solid var(--border-color); font-weight: 600;
     box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: all 0.15s ease;
   }
-
-  .icon-picker {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-    margin-bottom: 12px;
-  }
+  .icon-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
   .icon-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 2px solid var(--border-color);
-    background: var(--bg-card);
-    font-size: 1.4em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
+    width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--border-color);
+    background: var(--bg-card); font-size: 1.4em; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; transition: all 0.2s;
   }
   .icon-btn:active { transform: scale(0.9); }
   .icon-btn.selected {
-    border-color: var(--accent);
-    background: #eff6ff;
-    box-shadow: 0 0 0 3px var(--accent-glow);
-    transform: scale(1.1);
+    border-color: var(--accent); background: #eff6ff;
+    box-shadow: 0 0 0 3px var(--accent-glow); transform: scale(1.1);
   }
-  .icon-custom {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .icon-custom label {
-    margin: 0;
-    font-size: 0.8em;
-  }
-  .icon-custom input {
-    width: 70px;
-    text-align: center;
-    font-size: 1.5em;
-    padding: 8px;
-  }
-  
+  .icon-custom { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .icon-custom label { margin: 0; font-size: 0.8em; }
+  .icon-custom input { width: 70px; text-align: center; font-size: 1.5em; padding: 8px; }
   .btn-ghost:active { transform: scale(0.97); background: var(--bg-input); }
-
   .row { display: flex; gap: 12px; }
   .row > * { flex: 1; }
-
   .reward-inputs {
     display: flex; gap: 8px; align-items: center;
     background: var(--bg-input); padding: 8px; border-radius: 12px; margin-bottom: 8px;
@@ -316,16 +204,9 @@
   .reward-inputs .mid { display: flex; flex-direction: column; gap: 5px; flex: 1; }
   .reward-inputs input { font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: white; }
   .reward-inputs .img-input { font-size: 12px; color: var(--text-secondary); }
-
-  .rewards-wrapper { 
-  position: relative; 
-  margin-top: 12px; 
-  overflow: hidden;
-  padding-top: 12px;  /* ← даём пространство для "подпрыгивания" награды */
-} 
- .rewards-track { display: flex; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  .rewards-wrapper { position: relative; margin-top: 12px; overflow: hidden; padding-top: 12px; }
+  .rewards-track { display: flex; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
   .rewards-page { min-width: 100%; display: flex; gap: 10px; padding: 0 2px; }
-
   .reward-slot {
     flex: 1; text-align: center; border-radius: 16px; padding: 16px 6px 12px;
     background: var(--bg-input); border: 1px solid var(--border-color);
@@ -336,13 +217,10 @@
   .reward-slot.locked { opacity: 0.5; }
   .reward-slot.locked::after { content: '🔒'; position: absolute; top: 8px; right: 8px; font-size: 0.85em; opacity: 0.6; }
   .reward-slot.unlocked {
-  opacity: 1; 
-  border-color: var(--gold);
-  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
-  box-shadow: 0 4px 12px var(--gold-glow); 
-  transform: translateY(-2px);  /* ← уменьшили прыжок с 4px до 2px */
-}
-
+    opacity: 1; border-color: var(--gold);
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    box-shadow: 0 4px 12px var(--gold-glow); transform: translateY(-2px);
+  }
   .reward-emoji {
     font-size: 3em; line-height: 1; margin-bottom: 8px;
     filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
@@ -350,8 +228,7 @@
   }
   .reward-slot.locked .reward-emoji { filter: grayscale(100%) opacity(0.4); transform: scale(0.85); }
   .reward-slot.unlocked .reward-emoji {
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
-    transform: scale(1.15);
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15)); transform: scale(1.15);
     animation: popIcon 0.6s cubic-bezier(0.175,0.885,0.32,1.275);
   }
   @keyframes popIcon {
@@ -359,29 +236,23 @@
     50% { transform: scale(1.3) rotate(5deg); }
     100% { transform: scale(1.15) rotate(0deg); }
   }
-
   .reward-visual {
-    width: 52px; height: 52px; border-radius: 50%;
-    object-fit: contain; padding: 6px; background: white;
-    border: 1px solid var(--border-color); margin-bottom: 8px;
+    width: 52px; height: 52px; border-radius: 50%; object-fit: contain; padding: 6px;
+    background: white; border: 1px solid var(--border-color); margin-bottom: 8px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.12);
     transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275), filter 0.4s ease;
   }
   .reward-slot.locked .reward-visual { filter: grayscale(100%) opacity(0.45); transform: scale(0.85); }
   .reward-slot.unlocked .reward-visual {
-    transform: scale(1.1);
-    animation: popIcon 0.6s cubic-bezier(0.175,0.885,0.32,1.275);
-    box-shadow: 0 6px 14px var(--gold-glow), 0 2px 6px rgba(0,0,0,0.15);
-    border-color: var(--gold);
+    transform: scale(1.1); animation: popIcon 0.6s cubic-bezier(0.175,0.885,0.32,1.275);
+    box-shadow: 0 6px 14px var(--gold-glow), 0 2px 6px rgba(0,0,0,0.15); border-color: var(--gold);
   }
-
   .reward-name { font-size: 0.78em; color: var(--text-primary); font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
   .reward-stage {
     font-size: 0.65em; color: var(--text-secondary);
     background: rgba(0,0,0,0.05); padding: 3px 8px; border-radius: 99px; white-space: nowrap; margin-bottom: 6px;
   }
   .reward-slot.unlocked .reward-stage { background: rgba(245,158,11,0.15); color: #b45309; font-weight: 700; }
-
   .rewards-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 0 4px; }
   .nav-btn {
     background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 50%;
@@ -390,11 +261,7 @@
   }
   .nav-btn:active { transform: scale(0.9); background: var(--border-color); }
   .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-  .page-indicator {
-    font-size: 0.8em; color: var(--text-secondary); font-weight: 600;
-    background: var(--bg-input); padding: 4px 12px; border-radius: 99px;
-  }
-
+  .page-indicator { font-size: 0.8em; color: var(--text-secondary); font-weight: 600; background: var(--bg-input); padding: 4px 12px; border-radius: 99px; }
   .goal.done { border: 2px solid var(--gold); background: #fffbeb; }
   .frozen {
     color: #b45309; font-weight: 700; font-size: 1em; text-align: center; padding: 12px;
@@ -405,9 +272,7 @@
   .weight-box input { flex: 1; margin-top: 0; }
   .weight-box button { flex: 0 0 auto; margin-top: 0; width: auto; padding: 14px 20px; }
   .hint { font-size: 0.8em; color: var(--text-secondary); margin-top: 6px; line-height: 1.4; }
-
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px);} to { opacity: 1; transform: translateY(0);} }
-
   .toast {
     position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%);
     width: calc(100% - 32px); max-width: 480px;
@@ -429,7 +294,6 @@
 
 <h1><span class="title-emoji">🎯</span> <span class="title-text">Мои цели</span></h1>
 
-<!-- Панель общей статистики -->
 <div class="stats-bar" id="statsBar">
   <div class="stat-item">
     <div class="stat-value" id="statGoals">0</div>
@@ -463,7 +327,7 @@
   <label>Название цели</label>
   <input id="gName" placeholder="Например: Читать 30 минут в день">
   
-    <label>Иконка цели</label>
+  <label>Иконка цели</label>
   <div class="icon-picker" id="iconPicker">
     <button type="button" class="icon-btn selected" data-icon="✨">✨</button>
     <button type="button" class="icon-btn" data-icon="🌟">🌟</button>
@@ -593,22 +457,15 @@ function shuffleArray(array) {
 }
 const SESSION_PHRASES = shuffleArray(MOTIVATION_PHRASES);
 
-// УНИВЕРСАЛЬНЫЙ ШАБЛОН
-// ПУСТОЙ СТАРТ — никаких примеров
-const SEED = [];
-
-function makeSeedGoals() {
-  return []; // Возвращаем пустой массив вместо примера
-}
+function makeSeedGoals() { return []; }
 
 const goalsEl = document.getElementById('goals');
 let state;
- let editingGoalId = null;
+let editingGoalId = null;
 try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e) { state = null; }
 
 if (state && Array.isArray(state.goals)) {
   state.goals.forEach(g => {
-    // Умная миграция иконок
     if (!g.icon || g.icon === '✨') {
       const n = (g.name || '').toLowerCase();
       if (n.includes('похуд') || n.includes('вес')) g.icon = '⚖️';
@@ -649,14 +506,13 @@ function toggleNewGoal(forceState) {
   form.style.display = newState ? 'block' : 'none';
   if (newState) arrow.classList.add('rotated');
   else arrow.classList.remove('rotated');
- // Если закрываем форму вручную — сбрасываем режим редактирования
-if (!newState && editingGoalId) {
-  editingGoalId = null;
-  document.querySelector('#newGoalForm .btn-primary').textContent = '✨ Добавить цель';
+  if (!newState && editingGoalId) {
+    editingGoalId = null;
+    document.querySelector('#newGoalForm .btn-primary').textContent = '✨ Добавить цель';
   }
 }
 
-  let selectedGoalIcon = '✨';
+let selectedGoalIcon = '✨';
 
 document.querySelectorAll('.icon-btn').forEach(btn => {
   btn.addEventListener('click', function() {
@@ -669,11 +525,9 @@ document.querySelectorAll('.icon-btn').forEach(btn => {
 
 document.getElementById('gIcon').addEventListener('input', function() {
   if (this.value.trim()) {
-    // Если в поле что-то есть — снимаем выделение со всех кнопок
     document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
     selectedGoalIcon = '';
   } else {
-    // Если поле очистили — возвращаем выделение на ✨
     selectedGoalIcon = '✨';
     document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
     document.querySelector('.icon-btn[data-icon="✨"]').classList.add('selected');
@@ -813,7 +667,6 @@ function addGoal() {
   const customIcon = document.getElementById('gIcon').value.trim();
   const icon = customIcon || selectedGoalIcon;
   
-  // Если редактируем существующую цель
   if (editingGoalId) {
     const g = state.goals.find(x => x.id === editingGoalId);
     if (!g) return;
@@ -844,7 +697,6 @@ function addGoal() {
     document.querySelector('#newGoalForm .btn-primary').textContent = '✨ Добавить цель';
     showToast('✅', 'Цель обновлена!');
   } else {
-    // Создаём новую цель (старый код)
     if (type === 'count') {
       const totalRaw = document.getElementById('gTotal').value.trim();
       const total = parseFloat(totalRaw);
@@ -861,7 +713,6 @@ function addGoal() {
     }
   }
 
-  // Очищаем форму
   ['gName','gIcon','gTotal','gUnit','gStart','gLose',
    'r1icon','r1name','r1img','r2icon','r2name','r2img','r3icon','r3name','r3img',
    'r4icon','r4name','r4img','r5icon','r5name','r5img']
@@ -877,24 +728,28 @@ function addGoal() {
   toggleNewGoal(false);
 }
 
-  const rewards = [1,2,3,4,5].map(n => {
-    const icon = document.getElementById('r' + n + 'icon').value.trim();
-    const rname = document.getElementById('r' + n + 'name').value.trim();
-    const rimg = document.getElementById('r' + n + 'img').value.trim();
-    return { icon: icon || '🎁', name: rname || ('Этап ' + n), img: rimg || '' };
-  });
-
- function editGoal(id) {
+function editGoal(id) {
   const g = state.goals.find(x => x.id === id);
   if (!g) return;
-  
+
   editingGoalId = id;
-  
-  // Заполняем форму текущими данными
+
   document.getElementById('gType').value = g.type;
+  toggleType();
+
   document.getElementById('gName').value = g.name;
-  document.getElementById('gIcon').value = g.icon || '';
-  
+
+  document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
+  const btn = document.querySelector('.icon-btn[data-icon="' + g.icon + '"]');
+  if (btn) {
+    btn.classList.add('selected');
+    selectedGoalIcon = g.icon;
+    document.getElementById('gIcon').value = '';
+  } else {
+    selectedGoalIcon = '';
+    document.getElementById('gIcon').value = g.icon || '';
+  }
+
   if (g.type === 'count') {
     document.getElementById('gTotal').value = g.total;
     document.getElementById('gUnit').value = g.unit;
@@ -902,57 +757,19 @@ function addGoal() {
     document.getElementById('gStart').value = g.start;
     document.getElementById('gLose').value = g.lose;
   }
-  
-  // Заполняем награды
+
   g.rewards.forEach((r, i) => {
     const n = i + 1;
     document.getElementById('r' + n + 'icon').value = r.icon;
     document.getElementById('r' + n + 'name').value = r.name;
     document.getElementById('r' + n + 'img').value = r.img || '';
   });
-  
-  // Меняем текст кнопки и показываем форму
-  const addBtn = document.querySelector('#newGoalForm .btn-primary');
-  addBtn.textContent = '💾 Сохранить изменения';
-  
+
+  document.querySelector('#newGoalForm .btn-primary').textContent = '💾 Сохранить изменения';
+
   toggleNewGoal(true);
   closeAllMenus();
-  
-  // Прокручиваем к форме
   document.getElementById('newGoalForm').scrollIntoView({ behavior: 'smooth' });
-}
-    const customIcon = document.getElementById('gIcon').value.trim();
-  const icon = customIcon || selectedGoalIcon;
-     
-  if (type === 'count') {
-    const totalRaw = document.getElementById('gTotal').value.trim();
-    const total = parseFloat(totalRaw);
-    const unit = document.getElementById('gUnit').value.trim();
-    if (totalRaw === '' || isNaN(total) || total <= 0) { alert('Введите общее количество числом'); return; }
-    if (!unit) { alert('Введите единицу (дней / шт)'); return; }
-    state.goals.push({ id: Date.now(), type: 'count', name, icon, total, unit, current: 0, rewards, done: false, lastLog: null, rewardsPage: 0 });
-  } else {
-    const start = parseFloat(document.getElementById('gStart').value);
-    const lose = parseFloat(document.getElementById('gLose').value);
-    if (isNaN(start) || isNaN(lose) || start <= 0 || lose <= 0) { alert('Введите стартовый вес и сколько сбросить'); return; }
-    if (lose >= start) { alert('Сбросить больше стартового веса нельзя'); return; }
-    state.goals.push({ id: Date.now(), type: 'weight', name, icon, start, lose, target: start - lose, current: start, rewards, done: false, lastLog: null, rewardsPage: 0 });
-  }
-
-  ['gName','gIcon','gTotal','gUnit','gStart','gLose',
-   'r1icon','r1name','r1img','r2icon','r2name','r2img','r3icon','r3name','r3img',
-   'r4icon','r4name','r4img','r5icon','r5name','r5img']
-    .forEach(id => document.getElementById(id).value = '');
-  
-    ['r1icon','r2icon','r3icon','r4icon','r5icon'].forEach(id => document.getElementById(id).value = '🎁');
-  document.getElementById('gIcon').value = '';
-  selectedGoalIcon = '✨';
-  document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
-  document.querySelector('.icon-btn[data-icon="✨"]').classList.add('selected');
-
-  save();
-  setTimeout(() => goalsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-  toggleNewGoal(false);
 }
 
 function getLost(g) { return g.start - g.current; }
@@ -1146,10 +963,10 @@ function render() {
             <span class="expand-icon">▼</span>
             <button class="menu-btn" onclick="event.stopPropagation(); toggleMenu(${g.id})" style="margin:0;padding:0 4px;">⋮</button>
             <div class="dropdown-menu" id="menu-${g.id}">
-  <button onclick="event.stopPropagation(); editGoal(${g.id})">✏️ Редактировать</button>
-  <button onclick="event.stopPropagation(); resetGoal(${g.id})">↺ Сбросить прогресс</button>
-  <button class="danger" onclick="event.stopPropagation(); delGoal(${g.id})">🗑 Удалить цель</button>
-</div>
+              <button onclick="event.stopPropagation(); editGoal(${g.id})">✏️ Редактировать</button>
+              <button onclick="event.stopPropagation(); resetGoal(${g.id})">↺ Сбросить прогресс</button>
+              <button class="danger" onclick="event.stopPropagation(); delGoal(${g.id})">🗑 Удалить цель</button>
+            </div>
           </div>
         </div>
         <div class="goal-preview-bar"><div class="goal-preview-fill" style="width:${pct}%"></div></div>
@@ -1177,47 +994,28 @@ function render() {
 toggleType();
 render();
 checkBackupReminder();
-  /* ---------- ОБНОВЛЕНИЕ СТАТИСТИКИ ---------- */
+
 function updateStats() {
   const goals = state.goals || [];
   const totalGoals = goals.length;
-  
-  // Считаем средний процент успеха
   let totalProgress = 0;
-  goals.forEach(g => {
-    totalProgress += progressFraction(g) * 100;
-  });
+  goals.forEach(g => { totalProgress += progressFraction(g) * 100; });
   const avgSuccess = totalGoals > 0 ? Math.round(totalProgress / totalGoals) : 0;
-  
-  // Считаем максимальный стрик среди всех целей
   let maxStreak = 0;
-  goals.forEach(g => {
-    if ((g.streak || 0) > maxStreak) maxStreak = g.streak;
-  });
-  
-  // Обновляем DOM
+  goals.forEach(g => { if ((g.streak || 0) > maxStreak) maxStreak = g.streak; });
   document.getElementById('statGoals').textContent = totalGoals;
   document.getElementById('statSuccess').textContent = avgSuccess + '%';
   document.getElementById('statStreak').textContent = maxStreak;
 }
 
-// Вызываем обновление при каждом рендере
 const originalRender = render;
-render = function() {
-  originalRender();
-  updateStats();
-};
+render = function() { originalRender(); updateStats(); };
 
- // Регистрация Service Worker для PWA и офлайн-режима
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
-      .then((registration) => {
-        console.log('✅ Service Worker успешно зарегистрирован:', registration.scope);
-      })
-      .catch((error) => {
-        console.log('❌ Ошибка регистрации Service Worker:', error);
-      });
+      .then((registration) => { console.log('✅ Service Worker зарегистрирован:', registration.scope); })
+      .catch((error) => { console.log('❌ Ошибка Service Worker:', error); });
   });
 }
 </script>
