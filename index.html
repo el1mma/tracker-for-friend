@@ -603,6 +603,7 @@ function makeSeedGoals() {
 
 const goalsEl = document.getElementById('goals');
 let state;
+ let editingGoalId = null;
 try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e) { state = null; }
 
 if (state && Array.isArray(state.goals)) {
@@ -648,6 +649,11 @@ function toggleNewGoal(forceState) {
   form.style.display = newState ? 'block' : 'none';
   if (newState) arrow.classList.add('rotated');
   else arrow.classList.remove('rotated');
+ // Если закрываем форму вручную — сбрасываем режим редактирования
+if (!newState && editingGoalId) {
+  editingGoalId = null;
+  document.querySelector('#newGoalForm .btn-primary').textContent = '✨ Добавить цель';
+  }
 }
 
   let selectedGoalIcon = '✨';
@@ -804,6 +810,117 @@ function addGoal() {
     return { icon: icon || '🎁', name: rname || ('Этап ' + n), img: rimg || '' };
   });
 
+  const customIcon = document.getElementById('gIcon').value.trim();
+  const icon = customIcon || selectedGoalIcon;
+  
+  // Если редактируем существующую цель
+  if (editingGoalId) {
+    const g = state.goals.find(x => x.id === editingGoalId);
+    if (!g) return;
+    
+    g.name = name;
+    g.icon = icon;
+    g.rewards = rewards;
+    
+    if (type === 'count') {
+      const totalRaw = document.getElementById('gTotal').value.trim();
+      const total = parseFloat(totalRaw);
+      const unit = document.getElementById('gUnit').value.trim();
+      if (totalRaw === '' || isNaN(total) || total <= 0) { alert('Введите общее количество числом'); return; }
+      if (!unit) { alert('Введите единицу (дней / шт)'); return; }
+      g.total = total;
+      g.unit = unit;
+    } else {
+      const start = parseFloat(document.getElementById('gStart').value);
+      const lose = parseFloat(document.getElementById('gLose').value);
+      if (isNaN(start) || isNaN(lose) || start <= 0 || lose <= 0) { alert('Введите стартовый вес и сколько сбросить'); return; }
+      if (lose >= start) { alert('Сбросить больше стартового веса нельзя'); return; }
+      g.start = start;
+      g.lose = lose;
+      g.target = start - lose;
+    }
+    
+    editingGoalId = null;
+    document.querySelector('#newGoalForm .btn-primary').textContent = '✨ Добавить цель';
+    showToast('✅', 'Цель обновлена!');
+  } else {
+    // Создаём новую цель (старый код)
+    if (type === 'count') {
+      const totalRaw = document.getElementById('gTotal').value.trim();
+      const total = parseFloat(totalRaw);
+      const unit = document.getElementById('gUnit').value.trim();
+      if (totalRaw === '' || isNaN(total) || total <= 0) { alert('Введите общее количество числом'); return; }
+      if (!unit) { alert('Введите единицу (дней / шт)'); return; }
+      state.goals.push({ id: Date.now(), type: 'count', name, icon, total, unit, current: 0, rewards, done: false, lastLog: null, rewardsPage: 0 });
+    } else {
+      const start = parseFloat(document.getElementById('gStart').value);
+      const lose = parseFloat(document.getElementById('gLose').value);
+      if (isNaN(start) || isNaN(lose) || start <= 0 || lose <= 0) { alert('Введите стартовый вес и сколько сбросить'); return; }
+      if (lose >= start) { alert('Сбросить больше стартового веса нельзя'); return; }
+      state.goals.push({ id: Date.now(), type: 'weight', name, icon, start, lose, target: start - lose, current: start, rewards, done: false, lastLog: null, rewardsPage: 0 });
+    }
+  }
+
+  // Очищаем форму
+  ['gName','gIcon','gTotal','gUnit','gStart','gLose',
+   'r1icon','r1name','r1img','r2icon','r2name','r2img','r3icon','r3name','r3img',
+   'r4icon','r4name','r4img','r5icon','r5name','r5img']
+    .forEach(id => document.getElementById(id).value = '');
+  
+  ['r1icon','r2icon','r3icon','r4icon','r5icon'].forEach(id => document.getElementById(id).value = '🎁');
+  document.getElementById('gIcon').value = '';
+  selectedGoalIcon = '✨';
+  document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector('.icon-btn[data-icon="✨"]').classList.add('selected');
+
+  save();
+  toggleNewGoal(false);
+}
+
+  const rewards = [1,2,3,4,5].map(n => {
+    const icon = document.getElementById('r' + n + 'icon').value.trim();
+    const rname = document.getElementById('r' + n + 'name').value.trim();
+    const rimg = document.getElementById('r' + n + 'img').value.trim();
+    return { icon: icon || '🎁', name: rname || ('Этап ' + n), img: rimg || '' };
+  });
+
+ function editGoal(id) {
+  const g = state.goals.find(x => x.id === id);
+  if (!g) return;
+  
+  editingGoalId = id;
+  
+  // Заполняем форму текущими данными
+  document.getElementById('gType').value = g.type;
+  document.getElementById('gName').value = g.name;
+  document.getElementById('gIcon').value = g.icon || '';
+  
+  if (g.type === 'count') {
+    document.getElementById('gTotal').value = g.total;
+    document.getElementById('gUnit').value = g.unit;
+  } else {
+    document.getElementById('gStart').value = g.start;
+    document.getElementById('gLose').value = g.lose;
+  }
+  
+  // Заполняем награды
+  g.rewards.forEach((r, i) => {
+    const n = i + 1;
+    document.getElementById('r' + n + 'icon').value = r.icon;
+    document.getElementById('r' + n + 'name').value = r.name;
+    document.getElementById('r' + n + 'img').value = r.img || '';
+  });
+  
+  // Меняем текст кнопки и показываем форму
+  const addBtn = document.querySelector('#newGoalForm .btn-primary');
+  addBtn.textContent = '💾 Сохранить изменения';
+  
+  toggleNewGoal(true);
+  closeAllMenus();
+  
+  // Прокручиваем к форме
+  document.getElementById('newGoalForm').scrollIntoView({ behavior: 'smooth' });
+}
     const customIcon = document.getElementById('gIcon').value.trim();
   const icon = customIcon || selectedGoalIcon;
      
@@ -1029,9 +1146,10 @@ function render() {
             <span class="expand-icon">▼</span>
             <button class="menu-btn" onclick="event.stopPropagation(); toggleMenu(${g.id})" style="margin:0;padding:0 4px;">⋮</button>
             <div class="dropdown-menu" id="menu-${g.id}">
-              <button onclick="event.stopPropagation(); resetGoal(${g.id})">↺ Сбросить прогресс</button>
-              <button class="danger" onclick="event.stopPropagation(); delGoal(${g.id})">🗑 Удалить цель</button>
-            </div>
+  <button onclick="event.stopPropagation(); editGoal(${g.id})">✏️ Редактировать</button>
+  <button onclick="event.stopPropagation(); resetGoal(${g.id})">↺ Сбросить прогресс</button>
+  <button class="danger" onclick="event.stopPropagation(); delGoal(${g.id})">🗑 Удалить цель</button>
+</div>
           </div>
         </div>
         <div class="goal-preview-bar"><div class="goal-preview-fill" style="width:${pct}%"></div></div>
