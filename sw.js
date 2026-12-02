@@ -6,7 +6,7 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './icon.png',
   './preview.png',
-  './istockphoto-2095341852-612x612.jpg',
+  './bg.jpg',
   // Кэшируем внешнюю библиотеку для конфетти, чтобы она работала офлайн
   'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js'
 ];
