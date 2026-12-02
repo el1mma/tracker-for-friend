@@ -1,11 +1,12 @@
 // sw.js
-const CACHE_NAME = 'goal-tracker-v3';
+const CACHE_NAME = 'goal-tracker-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
   './preview.png',
+  './istockphoto-2095341852-612x612.jpg',
   // Кэшируем внешнюю библиотеку для конфетти, чтобы она работала офлайн
   'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js'
 ];
