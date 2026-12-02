@@ -54,6 +54,21 @@
     font-size: 1.8em; margin: 10px 0 24px; text-align: center; font-weight: 800;
     letter-spacing: -0.5px; display: flex; align-items: center; justify-content: center; gap: 8px;
   }
+  
+  <h1><span class="title-emoji">🎯</span> <span class="title-text">Мои цели</span></h1>
+
+<!-- Кнопка установки PWA -->
+<div id="installBanner" style="display: none;">
+  <div class="install-banner-content">
+    <span class="install-icon">📱</span>
+    <div class="install-text">
+      <div class="install-title">Установить приложение</div>
+      <div class="install-subtitle">Добавь на главный экран для быстрого доступа</div>
+    </div>
+    <button class="install-btn" onclick="installApp()">Установить</button>
+    <button class="install-close" onclick="closeInstallBanner()">✕</button>
+  </div>
+</div>
   .title-emoji { font-size: 1em; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
   .title-text {
     background: linear-gradient(135deg, #0f172a 0%, #3b82f6 100%);
@@ -288,6 +303,84 @@
   .toast-actions { display: flex; gap: 8px; }
   .toast-actions .btn-ghost { flex: 1; margin: 0; padding: 10px; font-size: 0.9em; }
   .toast-actions .btn-ghost.primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: white; border: none; }
+
+  .install-banner {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  animation: slideDown 0.4s ease-out;
+}
+
+.install-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.install-icon {
+  font-size: 2em;
+  flex-shrink: 0;
+}
+
+.install-text {
+  flex: 1;
+  color: white;
+}
+
+.install-title {
+  font-weight: 700;
+  font-size: 1em;
+  margin-bottom: 2px;
+}
+
+.install-subtitle {
+  font-size: 0.8em;
+  opacity: 0.9;
+}
+
+.install-btn {
+  background: white;
+  color: #3b82f6;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.install-btn:active {
+  transform: scale(0.95);
+}
+
+.install-close {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.install-close:active {
+  background: rgba(255,255,255,0.3);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>
 </head>
 <body>
@@ -1010,6 +1103,43 @@ function updateStats() {
 
 const originalRender = render;
 render = function() { originalRender(); updateStats(); };
+
+  // Обработка установки PWA
+let deferredPrompt;
+const installBanner = document.getElementById('installBanner');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBanner.style.display = 'block';
+});
+
+function installApp() {
+  if (!deferredPrompt) return;
+  
+  deferredPrompt.prompt();
+  
+  deferredPrompt.userChoice.then((choiceResult) => {
+    if (choiceResult.outcome === 'accepted') {
+      console.log('✅ Пользователь установил приложение');
+    } else {
+      console.log('❌ Пользователь отменил установку');
+    }
+    deferredPrompt = null;
+    installBanner.style.display = 'none';
+  });
+}
+
+function closeInstallBanner() {
+  installBanner.style.display = 'none';
+}
+
+// Скрываем баннер после установки
+window.addEventListener('appinstalled', () => {
+  installBanner.style.display = 'none';
+  deferredPrompt = null;
+  console.log('🎉 Приложение установлено!');
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
