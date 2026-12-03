@@ -514,22 +514,24 @@
   }
 
   /* Кнопка переключения темы */
-    .theme-toggle {
-    width: 40px;
-    height: 40px;
+      .theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid var(--border-color);
     background: var(--bg-card);
     color: var(--text-primary);
-    font-size: 1.3em;
+    font-size: 1.4em;
     cursor: pointer;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     transition: all 0.3s ease;
-    margin-left: 12px;
-    flex-shrink: 0;
+    z-index: 100;
   }
 
   .theme-toggle:active {
@@ -547,9 +549,6 @@
 <h1>
   <span class="title-emoji">🎯</span>
   <span class="title-text">Мои цели</span>
-  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
-    <span class="theme-icon">🌙</span>
-  </button>
 </h1>
 
 <!-- Баннер установки PWA -->
@@ -1348,5 +1347,12 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<!-- Кнопка смены темы (внизу слева) -->
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
+  <span class="theme-icon">🌙</span>
+</button>
+
+</body>
+  
 </body>
 </html>
