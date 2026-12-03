@@ -39,7 +39,7 @@
     --wallpaper-repeat: no-repeat, repeat;
   }
 
-   .dark-theme {
+    .dark-theme {
     --bg-primary: #0f172a;
     --bg-card: #1e293b;
     --bg-input: #334155;
@@ -53,9 +53,9 @@
     --danger: #f87171;
     --gold: #fbbf24;
     --gold-glow: rgba(251, 191, 36, 0.3);
-    --veil: rgba(10, 15, 30, 0.55);
+    --veil: rgba(15, 23, 42, 0.55);
     --wallpaper-filter: none;
-    --wallpaper-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect width='240' height='240' fill='%230a0f1e'/%3E%3Cg fill='none' stroke='%2322d3ee' stroke-width='2'%3E%3Cpath opacity='0.45' d='M0 30 Q60 12 120 30 T240 30'/%3E%3Cpath opacity='0.25' d='M0 36 Q60 18 120 36 T240 36'/%3E%3Cpath opacity='0.5' d='M0 90 Q60 72 120 90 T240 90'/%3E%3Cpath opacity='0.3' d='M0 96 Q60 78 120 96 T240 96'/%3E%3Cpath opacity='0.45' d='M0 150 Q60 132 120 150 T240 150'/%3E%3Cpath opacity='0.25' d='M0 156 Q60 138 120 156 T240 156'/%3E%3Cpath opacity='0.5' d='M0 210 Q60 192 120 210 T240 210'/%3E%3Cpath opacity='0.3' d='M0 216 Q60 198 120 216 T240 216'/%3E%3C/g%3E%3C/svg%3E");
+    --wallpaper-dark: url('./dark_bg.png');
     --wallpaper-size: auto, 240px 240px;
     --wallpaper-repeat: no-repeat, repeat;
   }
@@ -63,7 +63,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
 
   html { min-height: 100%; }
-   html::before {
+    html::before {
     content: '';
     position: fixed; inset: 0; z-index: -1;
     background-color: var(--bg-primary);
