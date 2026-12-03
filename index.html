@@ -325,7 +325,7 @@
   .reward-inputs input { font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); }
   .reward-inputs .img-input { font-size: 12px; color: var(--text-secondary); }
 
-  .rewards-wrapper { position: relative; margin-top: 12px; overflow: hidden; padding-top: 12px; }
+  .rewards-wrapper { position: relative; margin-top: 12px; overflow: hidden; padding-top: 12px; touch-action: pan-y;}
   .rewards-track { display: flex; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
   .rewards-page { min-width: 100%; display: flex; gap: 10px; padding: 0 2px; }
 
@@ -1338,6 +1338,40 @@ window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
   console.log('🎉 Приложение установлено!');
 });
+
+  // Свайп по карусели наград
+document.addEventListener('touchstart', function(e) {
+  const wrapper = e.target.closest('.rewards-wrapper');
+  if (!wrapper) return;
+  
+  const card = wrapper.closest('.goal-card');
+  if (!card) return;
+  
+  const goalId = parseInt(card.id.replace('goal-card-', ''));
+  wrapper.dataset.touchStartX = e.touches[0].clientX;
+  wrapper.dataset.goalId = goalId;
+}, { passive: true });
+
+document.addEventListener('touchend', function(e) {
+  const wrapper = e.target.closest('.rewards-wrapper');
+  if (!wrapper || !wrapper.dataset.touchStartX) return;
+  
+  const touchEndX = e.changedTouches[0].clientX;
+  const touchStartX = parseFloat(wrapper.dataset.touchStartX);
+  const diff = touchStartX - touchEndX;
+  const goalId = parseInt(wrapper.dataset.goalId);
+  
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) {
+      changeRewardsPage(goalId, 1);
+    } else {
+      changeRewardsPage(goalId, -1);
+    }
+  }
+  
+  delete wrapper.dataset.touchStartX;
+  delete wrapper.dataset.goalId;
+}, { passive: true });
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
