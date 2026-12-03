@@ -86,7 +86,7 @@
     min-height: 100vh;
   }
 
-  h1 {
+    h1 {
     font-size: 1.8em;
     margin: 10px 0 24px;
     text-align: center;
@@ -96,8 +96,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    position: relative;
-    padding-right: 50px;
+    flex-wrap: wrap;
   }
 
   .title-emoji { font-size: 1em; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
@@ -515,24 +514,22 @@
   }
 
   /* Кнопка переключения темы */
-  .theme-toggle {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    width: 44px;
-    height: 44px;
+    .theme-toggle {
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 1px solid var(--border-color);
     background: var(--bg-card);
     color: var(--text-primary);
-    font-size: 1.4em;
+    font-size: 1.3em;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     transition: all 0.3s ease;
-    z-index: 100;
+    margin-left: 12px;
+    flex-shrink: 0;
   }
 
   .theme-toggle:active {
@@ -542,16 +539,18 @@
   .theme-toggle:hover {
     background: var(--bg-input);
   }
+  
 </style>
 </head>
 <body>
 
-<h1><span class="title-emoji">🎯</span> <span class="title-text">Мои цели</span></h1>
-
-<!-- Переключатель темы -->
-<button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
-  <span class="theme-icon">🌙</span>
-</button>
+<h1>
+  <span class="title-emoji">🎯</span>
+  <span class="title-text">Мои цели</span>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
+    <span class="theme-icon">🌙</span>
+  </button>
+</h1>
 
 <!-- Баннер установки PWA -->
 <div id="installBanner" style="display: none;">
