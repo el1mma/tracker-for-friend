@@ -53,22 +53,23 @@
     --gold-glow: rgba(251, 191, 36, 0.3);
     --veil: rgba(15, 23, 42, 0.75);
     --wallpaper-filter: brightness(0.3) contrast(1.2);
+    --wallpaper-dark: url('./dark_bg.png'); 
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
 
   html { min-height: 100%; }
-  html::before {
-    content: '';
-    position: fixed; inset: 0; z-index: -1;
-    background-color: var(--bg-primary);
-    background-image: linear-gradient(var(--veil), var(--veil)), var(--wallpaper);
-    background-size: auto, 240px 240px;
-    background-repeat: no-repeat, repeat;
-    background-position: center, top left;
-    filter: var(--wallpaper-filter);
-    transition: filter 0.3s ease;
-  }
+ html::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background-color: var(--bg-primary);
+  background-image: linear-gradient(var(--veil), var(--veil)), var(--wallpaper-dark, var(--wallpaper));
+  background-size: auto, 240px 240px;
+  background-repeat: no-repeat, repeat;
+  background-position: center, top left;
+  filter: var(--wallpaper-filter);
+  transition: filter 0.3s ease, background-image 0.3s ease;
+}
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
