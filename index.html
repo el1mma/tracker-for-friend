@@ -35,6 +35,8 @@
     --wallpaper: url('./bg.jpg');
     --veil: rgba(248, 250, 252, 0.62);
     --wallpaper-filter: none;
+    --wallpaper-size: auto, 240px 240px;
+    --wallpaper-repeat: no-repeat, repeat;
   }
 
   .dark-theme {
@@ -51,9 +53,11 @@
     --danger: #f87171;
     --gold: #fbbf24;
     --gold-glow: rgba(251, 191, 36, 0.3);
-    --veil: rgba(15, 23, 42, 0.75);
-    --wallpaper-filter: brightness(0.3) contrast(1.2);
+    --veil: rgba(15, 23, 42, 0.35);
+    --wallpaper-filter: none; 
     --wallpaper-dark: url('./dark_bg.png'); 
+    --wallpaper-size: auto, cover; 
+    --wallpaper-repeat: no-repeat, no-repeat; 
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
@@ -64,8 +68,8 @@
   position: fixed; inset: 0; z-index: -1;
   background-color: var(--bg-primary);
   background-image: linear-gradient(var(--veil), var(--veil)), var(--wallpaper-dark, var(--wallpaper));
-  background-size: auto, 240px 240px;
-  background-repeat: no-repeat, repeat;
+  background-size: var(--wallpaper-size); 
+  background-repeat: var(--wallpaper-repeat);  
   background-position: center, top left;
   filter: var(--wallpaper-filter);
   transition: filter 0.3s ease, background-image 0.3s ease;
